@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Typing Speed Test</h1>
+            <p>Test your typing skills and improve your WPM</p>
+        </header>
+
+        <div class="test-options">
+            <div class="duration-selector">
+                <button class="duration-btn active" data-duration="60">1 Minute</button>
+                <button class="duration-btn" data-duration="120">2 Minutes</button>
+                <button class="duration-btn" data-duration="300">5 Minutes</button>
+            </div>
+            <div class="test-mode">
+                <button class="mode-btn active" data-mode="test">Speed Test</button>
+                <button class="mode-btn" data-mode="practice">Practice</button>
+                <button class="mode-btn" data-mode="custom">Custom Text</button>
+                <button class="mode-btn" data-mode="game">Typing Games</button>
+            </div>
+        </div>
+
+        <div class="advanced-options" id="advancedOptions" style="display: none;">
+            <div class="custom-text-section" id="customTextSection" style="display: none;">
+                <h3>Enter Custom Text</h3>
+                <textarea id="customTextInput" placeholder="Paste or type your custom text here for practice..." rows="4"></textarea>
+                <button class="control-btn" id="useCustomTextBtn">Use This Text</button>
+            </div>
+            
+            <div class="game-selection" id="gameSelection" style="display: none;">
+                <h3>Choose a Typing Game</h3>
+                <div class="game-options">
+                    <button class="game-btn" data-game="word-race">Word Race</button>
+                    <button class="game-btn" data-game="accuracy-challenge">Accuracy Challenge</button>
+                    <button class="game-btn" data-game="speed-burst">Speed Burst</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-display">
+            <div class="stat">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value" id="wpm">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="accuracy">100%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">60</span>
+            </div>
+        </div>
+
+        <div class="test-area">
+            <div class="text-display" id="textDisplay">
+                <span class="text-to-type">Click "Start Test" to begin your typing test</span>
+            </div>
+            
+            <textarea 
+                class="typing-input" 
+                id="typingInput" 
+                placeholder="Click here and start typing..."
+                disabled
+            ></textarea>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn start-btn" id="startBtn">Start Test</button>
+            <button class="control-btn reset-btn" id="resetBtn" style="display: none;">Reset</button>
+            <button class="control-btn settings-btn" id="settingsBtn">⚙️ Settings</button>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel" style="display: none;">
+            <h3>Typing Test Settings</h3>
+            <div class="setting-group">
+                <label>Theme:</label>
+                <select id="themeSelect">
+                    <option value="default">Default</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="high-contrast">High Contrast</option>
+                    <option value="retro">Retro</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Font Size:</label>
+                <input type="range" id="fontSizeSlider" min="14" max="24" value="18">
+                <span id="fontSizeValue">18px</span>
+            </div>
+            <div class="setting-group">
+                <label>Sound Effects:</label>
+                <input type="checkbox" id="soundToggle" checked>
+            </div>
+            <div class="setting-group">
+                <label>Show Keyboard Guide:</label>
+                <input type="checkbox" id="keyboardGuideToggle">
+            </div>
+            <div class="setting-group">
+                <label>WPM Goal:</label>
+                <input type="number" id="wpmGoal" min="10" max="200" value="40">
+            </div>
+            <button class="control-btn" id="closeSettingsBtn">Close Settings</button>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <h2>Test Results</h2>
+            <div class="result-grid">
+                <div class="result-item">
+                    <span class="result-label">Words Per Minute</span>
+                    <span class="result-value" id="finalWpm">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Accuracy</span>
+                    <span class="result-value" id="finalAccuracy">100%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Characters Typed</span>
+                    <span class="result-value" id="charactersTyped">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Correct Characters</span>
+                    <span class="result-value" id="correctChars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Incorrect Characters</span>
+                    <span class="result-value" id="incorrectChars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Time</span>
+                    <span class="result-value" id="totalTime">0s</span>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button class="control-btn" id="retakeBtn">Take Another Test</button>
+                <button class="control-btn" id="certificateBtn" style="display: none;">Generate Certificate</button>
+                <button class="control-btn" id="exportResultsBtn">Export Results</button>
+                <button class="control-btn" id="viewStatsBtn">View Detailed Stats</button>
+            </div>
+            <div class="benchmark-info">
+                <h3>Your Performance</h3>
+                <div id="performanceLevel"></div>
+            </div>
+        </div>
+
+        <div class="keyboard-guide" id="keyboardGuide" style="display: none;">
+            <h3>Proper Hand Position</h3>
+            <div class="keyboard-layout">
+                <div class="keyboard-row">
+                    <div class="key" data-finger="pinky-left">Q</div>
+                    <div class="key" data-finger="ring-left">W</div>
+                    <div class="key" data-finger="middle-left">E</div>
+                    <div class="key" data-finger="index-left">R</div>
+                    <div class="key" data-finger="index-left">T</div>
+                    <div class="key" data-finger="index-right">Y</div>
+                    <div class="key" data-finger="index-right">U</div>
+                    <div class="key" data-finger="middle-right">I</div>
+                    <div class="key" data-finger="ring-right">O</div>
+                    <div class="key" data-finger="pinky-right">P</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key home-key" data-finger="pinky-left">A</div>
+                    <div class="key home-key" data-finger="ring-left">S</div>
+                    <div class="key home-key" data-finger="middle-left">D</div>
+                    <div class="key home-key" data-finger="index-left">F</div>
+                    <div class="key" data-finger="index-left">G</div>
+                    <div class="key" data-finger="index-right">H</div>
+                    <div class="key home-key" data-finger="index-right">J</div>
+                    <div class="key home-key" data-finger="middle-right">K</div>
+                    <div class="key home-key" data-finger="ring-right">L</div>
+                    <div class="key home-key" data-finger="pinky-right">;</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key" data-finger="pinky-left">Z</div>
+                    <div class="key" data-finger="ring-left">X</div>
+                    <div class="key" data-finger="middle-left">C</div>
+                    <div class="key" data-finger="index-left">V</div>
+                    <div class="key" data-finger="index-left">B</div>
+                    <div class="key" data-finger="index-right">N</div>
+                    <div class="key" data-finger="index-right">M</div>
+                    <div class="key" data-finger="middle-right">,</div>
+                    <div class="key" data-finger="ring-right">.</div>
+                    <div class="key" data-finger="pinky-right">/</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detailed-stats" id="detailedStats" style="display: none;">
+            <h2>Detailed Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Error Analysis</h4>
+                    <div id="errorAnalysis"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Speed Over Time</h4>
+                    <canvas id="speedChart" width="300" height="150"></canvas>
+                </div>
+                <div class="stat-card">
+                    <h4>Key Frequency</h4>
+                    <div id="keyFrequency"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Progress Tracking</h4>
+                    <div id="progressTracking"></div>
+                </div>
+            </div>
+            <button class="control-btn" id="closeStatsBtn">Close Statistics</button>
+        </div>
+
+        <div class="footer-info">
+            <div class="typing-tips">
+                <h3>Typing Tips</h3>
+                <ul>
+                    <li>Keep your hands positioned correctly on the keyboard</li>
+                    <li>Don't look at the keyboard while typing</li>
+                    <li>Use all fingers, not just index fingers</li>
+                    <li>Focus on accuracy first, speed will follow</li>
+                    <li>Take regular breaks to avoid fatigue</li>
+                    <li>Practice regularly to build muscle memory</li>
+                    <li>Maintain good posture while typing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
